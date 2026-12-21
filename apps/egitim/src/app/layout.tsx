@@ -40,7 +40,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <div className="wrap">
             <div className="cols">
               <div><div className="fl"><Logo size={30} /><span>{env.NEXT_PUBLIC_BRAND}</span></div><p className="hint" style={{ maxWidth: "26em" }}>Çocuğunun yaşına ve ihtiyacına göre hazırlanan eğitim materyallerini Sivas'ta 3D yazıcıyla basıp her ay kapına gönderiyoruz.</p></div>
-              <div><h4>Keşfet</h4><ul><li><Link href="/#yaslar">Yaş grupları</Link></li><li><Link href="/ozel-egitim">Özel eğitim katmanı</Link></li><li><Link href="/abonelik">Planlar</Link></li><li><Link href="/#sss">Sık sorulan sorular</Link></li></ul></div>
+              <div><h4>Keşfet</h4><ul><li><Link href="/#yaslar">Yaş grupları</Link></li><li><Link href="/ozel-egitim">Özel eğitim</Link></li><li><Link href="/abonelik">Planlar</Link></li><li><Link href="/#sss">Sık sorulan sorular</Link></li></ul></div>
               <div><h4>Yasal</h4><ul><li><Link href="/yasal/abonelik-sozlesmesi">Abonelik sözleşmesi</Link></li><li><Link href="/yasal/kvkk-aydinlatma-metni">KVKK aydınlatma metni</Link></li><li><Link href="/yasal/cerez-politikasi">Çerez politikası</Link></li></ul></div>
               <div><h4>İletişim</h4><ul><li>Sivas, Türkiye</li></ul></div>
             </div>
