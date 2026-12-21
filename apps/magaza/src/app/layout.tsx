@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Inter } from "next/font/google";
+import { Inter, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import { MenuToggle } from "@/components/MenuToggle";
 import { cartCount } from "@/lib/cart";
 import { env } from "@/lib/env";
 
 const inter = Inter({ subsets: ["latin", "latin-ext"], variable: "--font-sans", display: "swap" });
+const display = Space_Grotesk({ subsets: ["latin", "latin-ext"], weight: ["500", "600", "700"], variable: "--font-display", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
@@ -18,13 +19,13 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const count = await cartCount();
   const wa = env.NEXT_PUBLIC_WHATSAPP_NUMBER;
   return (
-    <html lang="tr" className={inter.variable}>
+    <html lang="tr" className={`${inter.variable} ${display.variable}`}>
       <body>
         {env.PAYMENT_PROVIDER === "deneme" && <div className="demo-bar demo">Deneme modu: ödemeler gerçek değildir, kartınızdan para çekilmez.</div>}
         <header className="top">
           <div className="wrap bar">
             <Link className="logo" href="/" aria-label="Ana sayfa">
-              <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="2" width="36" height="36" rx="9" fill="#1f6feb" /><path d="M11 28h18M14 24h12M17 20h6" stroke="#fff" strokeWidth="3" strokeLinecap="round" /><path d="M20 9v7" stroke="#12b886" strokeWidth="3" strokeLinecap="round" /></svg>
+              <Logo />
               <span>{env.NEXT_PUBLIC_BRAND}</span>
             </Link>
             <MenuToggle />
@@ -42,7 +43,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <footer>
           <div className="wrap">
             <div className="cols">
-              <div><h4>{env.NEXT_PUBLIC_BRAND}</h4><p>Sivas'ta 3D yazıcıyla yedek parça, ev ve araç içi ürünler, kişiye özel parça ve figür üretiyoruz.</p></div>
+              <div><div className="fl"><Logo size={30} /><span>{env.NEXT_PUBLIC_BRAND}</span></div><p className="hint" style={{ maxWidth: "26em" }}>Sivas'ta 3D yazıcıyla yedek parça, ev ve araç içi ürünler, kişiye özel parça ve figür üretiyoruz.</p></div>
               <div><h4>Alışveriş</h4><ul><li><Link href="/urunler">Tüm ürünler</Link></li><li><Link href="/parcani-yaptir">Parçanı yaptır</Link></li><li><Link href="/model-yukle">Model yükle, fiyat al</Link></li><li><Link href="/fotograftan-figur">Fotoğraftan figür</Link></li></ul></div>
               <div><h4>Yardım</h4><ul><li><Link href="/sss">Sık sorulan sorular</Link></li><li><Link href="/yasal/iade-ve-cayma">İade ve cayma</Link></li><li><Link href="/yasal/kvkk-aydinlatma-metni">KVKK aydınlatma metni</Link></li><li><Link href="/yasal/cerez-politikasi">Çerez politikası</Link></li></ul></div>
               <div><h4>İletişim</h4><ul><li><a href={`https://wa.me/${wa}`}>WhatsApp: +{wa}</a></li><li>Sivas, Türkiye</li></ul></div>
@@ -52,5 +53,15 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         </footer>
       </body>
     </html>
+  );
+}
+
+function Logo({ size }: { size?: number }) {
+  return (
+    <svg viewBox="0 0 40 40" width={size} height={size} aria-hidden="true">
+      <rect x="1" y="1" width="38" height="38" rx="11" fill="#16181b" />
+      <path d="M10 30h20M12 25.5h16M14.5 21h11" stroke="#f3efe7" strokeWidth="2.6" strokeLinecap="round" />
+      <path d="M16.5 8h7l-1.2 5.5h-4.6z" fill="#e8590c" /><circle cx="20" cy="16.4" r="1.6" fill="#e8590c" />
+    </svg>
   );
 }

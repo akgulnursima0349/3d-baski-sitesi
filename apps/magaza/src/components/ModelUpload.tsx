@@ -51,7 +51,7 @@ export function ModelUpload() {
     renderer.setPixelRatio(Math.min(2, window.devicePixelRatio));
     renderer.setSize(el.clientWidth, el.clientHeight);
     el.appendChild(renderer.domElement);
-    scene.add(new THREE.HemisphereLight(0xffffff, 0x8899aa, 1.2));
+    scene.add(new THREE.HemisphereLight(0xffffff, 0xb8b0a4, 1.2));
     const light = new THREE.DirectionalLight(0xffffff, 1.2); light.position.set(1, 2, 1.5); scene.add(light);
     const controls = new OrbitControls(camera, renderer.domElement); controls.enableDamping = true;
     camera.position.set(80, 60, 100);
@@ -73,7 +73,7 @@ export function ModelUpload() {
     try {
       const buf = await f.arrayBuffer();
       const obj: THREE.Object3D = isStl
-        ? new THREE.Mesh(new STLLoader().parse(buf), new THREE.MeshStandardMaterial({ color: 0x3d7be0, roughness: 0.55 }))
+        ? new THREE.Mesh(new STLLoader().parse(buf), new THREE.MeshStandardMaterial({ color: 0xe8590c, roughness: 0.55 }))
         : new ThreeMFLoader().parse(buf);
       const t = three.current!;
       if (t.mesh) t.scene.remove(t.mesh);
