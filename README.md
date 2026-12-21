@@ -14,6 +14,10 @@ Ortak paketler:
 | `packages/core` | Para (kuruş) yardımcıları, model hacim ve fiyat tahmini, durum makineleri |
 | `packages/config` | Ortak TypeScript ayarları |
 
+## Tanıtım sürümü
+
+Mağazanın veritabanı gerektirmeyen tanıtım sürümü `gh-pages` dalındadır ve GitHub Pages ile yayınlanır: https://akgulnursima0349.github.io/3d-baski-sitesi/
+
 ## Gereksinimler
 
 - Node.js 22+
