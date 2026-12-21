@@ -1,0 +1,6 @@
+{
+  "name": "@baski/ui",
+  "version": "0.0.0",
+  "private": true,
+  "exports": { "./base.css": "./styles/base.css" }
+}

@@ -1,0 +1,43 @@
+{
+  "name": "magaza",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev -p 3000",
+    "build": "next build",
+    "start": "next start -p 3000",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --passWithNoTests",
+    "db:migrate": "prisma migrate deploy",
+    "db:migrate:dev": "prisma migrate dev",
+    "db:seed": "tsx prisma/seed.ts",
+    "postinstall": "prisma generate"
+  },
+  "dependencies": {
+    "@baski/core": "workspace:*",
+    "@baski/payments": "workspace:*",
+    "@baski/ui": "workspace:*",
+    "@prisma/client": "6.19.3",
+    "file-type": "22.4.0",
+    "jose": "6.3.1",
+    "marked": "18.4.2",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "server-only": "0.0.1",
+    "sharp": "0.35.6",
+    "three": "0.188.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@baski/config": "workspace:*",
+    "@types/node": "22.20.8",
+    "@types/react": "19.3.4",
+    "@types/three": "0.187.0",
+    "prisma": "6.19.3",
+    "tsx": "4.23.16",
+    "typescript": "5.9.3",
+    "vitest": "3.2.7"
+  }
+}

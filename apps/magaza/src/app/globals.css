@@ -1,0 +1,15 @@
+@import "@baski/ui/base.css";
+
+:root {
+  color-scheme: light;
+  --bg: #fff;
+  --surface: #f5f7fa;
+  --ink: #1b1f24;
+  --muted: #5b6470;
+  --primary: #1f6feb;
+  --primary-d: #1857c0;
+  --accent: #12b886;
+  --border: #e3e6ea;
+  --danger: #c93b3b;
+  --r: 14px;
+}

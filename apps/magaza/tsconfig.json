@@ -1,0 +1,9 @@
+{
+  "extends": "@baski/config/tsconfig.base.json",
+  "compilerOptions": {
+    "plugins": [{ "name": "next" }],
+    "paths": { "@/*": ["./src/*"] }
+  },
+  "include": ["next-env.d.ts", "src", "prisma", ".next/types/**/*.ts"],
+  "exclude": ["node_modules"]
+}

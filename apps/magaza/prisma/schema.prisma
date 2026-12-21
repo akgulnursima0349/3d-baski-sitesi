@@ -1,0 +1,226 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Material {
+  PLA
+  PETG
+  ASA
+  TPU
+  PA_CF
+}
+
+enum OrderStatus {
+  PENDING_PAYMENT
+  PAID
+  IN_PRODUCTION
+  SHIPPED
+  DELIVERED
+  CANCELLED
+  REFUND_REQUESTED
+  REFUNDED
+}
+
+enum QuoteKind {
+  PART_FROM_PHOTO
+  FIGURE_FROM_PHOTO
+  MODEL_UPLOAD
+}
+
+enum QuoteStatus {
+  NEW
+  IN_REVIEW
+  NEEDS_INFO
+  OFFERED
+  ACCEPTED
+  PAID
+  REJECTED
+  EXPIRED
+}
+
+enum ContactPref {
+  EMAIL
+  WHATSAPP
+  PHONE
+}
+
+model Category {
+  id          String    @id @default(cuid())
+  slug        String    @unique
+  name        String
+  description String
+  /// Bayrak kapalıyken kategori satışa kapalıdır (ör. "huntingAccessories")
+  featureFlag String?
+  sortOrder   Int       @default(0)
+  products    Product[]
+}
+
+model Product {
+  id                  String    @id @default(cuid())
+  slug                String    @unique
+  name                String
+  description         String
+  categoryId          String
+  category            Category  @relation(fields: [categoryId], references: [id])
+  priceKurus          Int
+  material            Material
+  sizeText            String
+  leadTimeDays        Int       @default(3)
+  isActive            Boolean   @default(true)
+  isFeatured          Boolean   @default(false)
+  isCustomMade        Boolean   @default(false)
+  isLoadBearing       Boolean   @default(false)
+  fireTestedAt        DateTime?
+  allowedAccessoryType String?
+  /// Modelin kaynağı ve ticari kullanım lisansı – zorunlu
+  licenseNote         String
+  art                 String
+  color               String
+  gramsEstimate       Int?
+  printHoursEstimate  Decimal?  @db.Decimal(5, 2)
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+  cartItems           CartItem[]
+}
+
+model Cart {
+  id        String     @id @default(cuid())
+  items     CartItem[]
+  updatedAt DateTime   @updatedAt
+}
+
+model CartItem {
+  id        String        @id @default(cuid())
+  cartId    String
+  cart      Cart          @relation(fields: [cartId], references: [id], onDelete: Cascade)
+  productId String?
+  product   Product?      @relation(fields: [productId], references: [id])
+  quoteId   String?
+  quote     QuoteRequest? @relation(fields: [quoteId], references: [id])
+  note      String?
+  quantity  Int
+
+  @@unique([cartId, productId, note])
+  @@unique([cartId, quoteId])
+}
+
+model Order {
+  id                      String       @id @default(cuid())
+  number                  String       @unique
+  accessToken             String       @unique
+  status                  OrderStatus  @default(PENDING_PAYMENT)
+  email                   String
+  phone                   String
+  fullName                String
+  shippingAddress         Json
+  billingAddress          Json
+  subtotalKurus           Int
+  shippingKurus           Int
+  totalKurus              Int
+  paymentProvider         String
+  paymentToken            String?      @unique
+  paymentId               String?
+  preInfoAcceptedAt       DateTime
+  distanceSalesAcceptedAt DateTime
+  legalDocVersion         String
+  carrier                 String?
+  trackingNumber          String?
+  createdAt               DateTime     @default(now())
+  updatedAt               DateTime     @updatedAt
+  items                   OrderItem[]
+  events                  OrderEvent[]
+}
+
+model OrderItem {
+  id              String  @id @default(cuid())
+  orderId         String
+  order           Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId       String?
+  quoteId         String?
+  nameSnapshot    String
+  note            String?
+  unitPriceKurus  Int
+  quantity        Int
+  isCustomMade    Boolean
+}
+
+model OrderEvent {
+  id        String   @id @default(cuid())
+  orderId   String
+  order     Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  type      String
+  message   String
+  actor     String
+  createdAt DateTime @default(now())
+}
+
+model QuoteRequest {
+  id                String      @id @default(cuid())
+  number            String      @unique
+  kind              QuoteKind
+  status            QuoteStatus @default(NEW)
+  fullName          String
+  email             String
+  phone             String?
+  contactPreference ContactPref @default(EMAIL)
+  description       String
+  usageLocation     String?
+  material          String?
+  heatExposure      String?
+  quantity          Int         @default(1)
+  dimensions        String?
+  figureSize        String?
+  modelStats        Json?
+  estimateMinKurus  Int?
+  estimateMaxKurus  Int?
+  offeredPriceKurus Int?
+  offeredLeadDays   Int?
+  offerNote         String?
+  proofPrintNeeded  Boolean     @default(false)
+  offerExpiresAt    DateTime?
+  accessToken       String      @unique
+  createdAt         DateTime    @default(now())
+  updatedAt         DateTime    @updatedAt
+  files             QuoteFile[]
+  cartItems         CartItem[]
+}
+
+model QuoteFile {
+  id          String       @id @default(cuid())
+  quoteId     String
+  quote       QuoteRequest @relation(fields: [quoteId], references: [id], onDelete: Cascade)
+  kind        String
+  storageKey  String
+  originalName String
+  mime        String
+  sizeBytes   Int
+  deleteAfter DateTime
+}
+
+model PaymentSession {
+  token       String   @id
+  reference   String
+  amountKurus Int
+  status      String
+  createdAt   DateTime @default(now())
+}
+
+model Sequence {
+  name  String @id
+  value Int
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  actor     String
+  action    String
+  entity    String
+  entityId  String
+  data      Json?
+  createdAt DateTime @default(now())
+}
