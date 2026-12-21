@@ -1,0 +1,188 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum SubStatus {
+  PENDING
+  ACTIVE
+  PAST_DUE
+  PAUSED
+  CANCELLED
+  EXPIRED
+}
+
+enum PlanInterval {
+  MONTHLY
+  YEARLY
+}
+
+model Parent {
+  id            String          @id @default(cuid())
+  email         String          @unique
+  fullName      String?
+  phone         String?
+  createdAt     DateTime        @default(now())
+  children      ChildProfile[]
+  subscriptions Subscription[]
+}
+
+model LoginCode {
+  id        String   @id @default(cuid())
+  email     String
+  codeHash  String
+  expiresAt DateTime
+  attempts  Int      @default(0)
+  usedAt    DateTime?
+  createdAt DateTime @default(now())
+
+  @@index([email])
+}
+
+model AgeGroup {
+  id        String          @id @default(cuid())
+  slug      String          @unique
+  name      String
+  minMonths Int
+  maxMonths Int
+  sortOrder Int
+  color     String
+  isActive  Boolean         @default(true)
+  boxes     CurriculumBox[]
+}
+
+model NeedTag {
+  id          String  @id @default(cuid())
+  slug        String  @unique
+  name        String
+  description String
+  sortOrder   Int
+  isActive    Boolean @default(true)
+}
+
+model CurriculumBox {
+  id                String    @id @default(cuid())
+  ageGroupId        String
+  ageGroup          AgeGroup  @relation(fields: [ageGroupId], references: [id])
+  monthIndex        Int
+  theme             String
+  contents          String
+  skills            String[]
+  /// Öğretmen onayından geçti mi
+  isReady           Boolean   @default(false)
+  /// CE / EN 71 uygunluk belgesi; yoksa kutu satılamaz
+  conformityDocKey  String?
+  conformityDocDate DateTime?
+
+  @@unique([ageGroupId, monthIndex])
+}
+
+/// Çocuk için yalnızca takma ad, doğum yılı-ayı, yaş grubu ve materyal tercihleri tutulur.
+/// Tanı, rapor, sağlık bilgisi, gerçek ad ve fotoğraf alanı YOKTUR.
+model ChildProfile {
+  id             String         @id @default(cuid())
+  parentId       String
+  parent         Parent         @relation(fields: [parentId], references: [id], onDelete: Cascade)
+  nickname       String
+  birthYearMonth String
+  ageGroupSlug   String
+  needTagSlugs   String[]
+  createdAt      DateTime       @default(now())
+  subscriptions  Subscription[]
+}
+
+model SubscriptionPlan {
+  id                 String         @id @default(cuid())
+  slug               String         @unique
+  name               String
+  interval           PlanInterval
+  priceKurus         Int
+  isActive           Boolean        @default(true)
+  providerProductRef String?
+  providerPlanRef    String?
+  subscriptions      Subscription[]
+}
+
+model Subscription {
+  id                      String           @id @default(cuid())
+  number                  String           @unique
+  parentId                String
+  parent                  Parent           @relation(fields: [parentId], references: [id])
+  childId                 String
+  child                   ChildProfile     @relation(fields: [childId], references: [id])
+  planId                  String
+  plan                    SubscriptionPlan @relation(fields: [planId], references: [id])
+  status                  SubStatus        @default(PENDING)
+  nextBoxIndex            Int              @default(1)
+  currentAgeGroupSlug     String
+  currentPeriodEnd        DateTime?
+  cancelledAt             DateTime?
+  shippingAddress         Json
+  inviteCode              String?
+  preInfoAcceptedAt       DateTime
+  agreementAcceptedAt     DateTime
+  legalDocVersion         String
+  paymentProvider         String
+  paymentToken            String?          @unique
+  providerSubscriptionRef String?          @unique
+  createdAt               DateTime         @default(now())
+  shipments               BoxShipment[]
+}
+
+model BoxShipment {
+  id             String       @id @default(cuid())
+  subscriptionId String
+  subscription   Subscription @relation(fields: [subscriptionId], references: [id], onDelete: Cascade)
+  ageGroupSlug   String
+  monthIndex     Int
+  plannedFor     DateTime
+  status         String       @default("PLANNED")
+  trackingNumber String?
+  shippedAt      DateTime?
+
+  @@unique([subscriptionId, ageGroupSlug, monthIndex])
+}
+
+model InviteCode {
+  code      String    @id
+  note      String?
+  usedAt    DateTime?
+  usedBy    String?
+  createdAt DateTime  @default(now())
+}
+
+model WaitlistEntry {
+  id           String   @id @default(cuid())
+  email        String
+  ageGroupSlug String
+  city         String?
+  notifyOptIn  Boolean
+  createdAt    DateTime @default(now())
+}
+
+model PaymentSession {
+  token       String   @id
+  reference   String
+  amountKurus Int
+  status      String
+  createdAt   DateTime @default(now())
+}
+
+model Sequence {
+  name  String @id
+  value Int
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  actor     String
+  action    String
+  entity    String
+  entityId  String
+  data      Json?
+  createdAt DateTime @default(now())
+}

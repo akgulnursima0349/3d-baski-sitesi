@@ -1,0 +1,20 @@
+@import "@baski/ui/base.css";
+
+:root {
+  color-scheme: light;
+  --bg: #fffdf8;
+  --surface: #fff3e6;
+  --ink: #2a2420;
+  --muted: #6b5e55;
+  --primary: #b5531f;
+  --primary-d: #943f15;
+  --accent: #4f9a87;
+  --border: #f0e2d2;
+  --danger: #c93b3b;
+  --r: 18px;
+}
+.hero { background: linear-gradient(180deg, #fff1e3 0, var(--bg) 100%); }
+.entry .ic { background: #ffe9d9; }
+.note.blue { background: #ffe9d9; color: #6b2f10; }
+footer { background: #2f2520; color: #eadbd0; }
+footer .legal { border-color: #4a3b33; color: #c8b8ad; }
