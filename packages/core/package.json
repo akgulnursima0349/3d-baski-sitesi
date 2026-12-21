@@ -1,0 +1,13 @@
+{
+  "name": "@baski/core",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./money": "./src/money.ts",
+    "./estimate": "./src/estimate.ts",
+    "./state": "./src/state.ts"
+  },
+  "scripts": { "test": "vitest run", "typecheck": "tsc -p tsconfig.json" },
+  "devDependencies": { "@baski/config": "workspace:*", "typescript": "5.9.3", "vitest": "3.2.7" }
+}
