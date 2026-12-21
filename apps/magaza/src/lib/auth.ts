@@ -10,15 +10,15 @@ const scryptAsync = promisify(scrypt) as (pw: string, salt: Buffer, len: number)
 const COOKIE = "yonetim";
 const key = () => new TextEncoder().encode(env.APP_SECRET);
 
-/** "scrypt$<salt hex>$<hash hex>" */
+/** "scrypt:<salt hex>:<hash hex>". Ayraç iki nokta: .env dosyalarında "$" değişken olarak genişletilir. */
 export async function hashPassword(password: string): Promise<string> {
   const salt = randomBytes(16);
   const hash = await scryptAsync(password, salt, 64);
-  return `scrypt$${salt.toString("hex")}$${hash.toString("hex")}`;
+  return `scrypt:${salt.toString("hex")}:${hash.toString("hex")}`;
 }
 
 export async function verifyPassword(password: string, stored: string): Promise<boolean> {
-  const [alg, saltHex, hashHex] = stored.split("$");
+  const [alg, saltHex, hashHex] = stored.split(":");
   if (alg !== "scrypt" || !saltHex || !hashHex) return false;
   const expected = Buffer.from(hashHex, "hex");
   const actual = await scryptAsync(password, Buffer.from(saltHex, "hex"), expected.length);

@@ -6,7 +6,8 @@
   "exports": {
     "./money": "./src/money.ts",
     "./estimate": "./src/estimate.ts",
-    "./state": "./src/state.ts"
+    "./state": "./src/state.ts",
+    "./stl": "./src/stl.ts"
   },
   "scripts": { "test": "vitest run", "typecheck": "tsc -p tsconfig.json" },
   "devDependencies": { "@baski/config": "workspace:*", "typescript": "5.9.3", "vitest": "3.2.7" }
