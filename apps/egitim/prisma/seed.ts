@@ -1,4 +1,4 @@
-import { PrismaClient } from "@prisma/client";
+import { PrismaClient } from "../src/generated/prisma";
 import { CURRICULUM, NEED_TAGS, PLANS } from "../content/egitim/mufredat";
 
 const db = new PrismaClient();

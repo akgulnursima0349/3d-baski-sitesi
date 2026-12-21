@@ -10,3 +10,4 @@ coverage
 uploads/
 test-results/
 playwright-report/
+apps/*/src/generated/

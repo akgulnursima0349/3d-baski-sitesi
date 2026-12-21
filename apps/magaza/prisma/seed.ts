@@ -1,4 +1,4 @@
-import { PrismaClient, type Material } from "@prisma/client";
+import { PrismaClient, type Material } from "../src/generated/prisma";
 
 const db = new PrismaClient();
 

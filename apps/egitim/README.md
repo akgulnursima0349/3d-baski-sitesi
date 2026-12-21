@@ -26,3 +26,4 @@ pnpm --filter egitim dev      # http://localhost:3001
 ```
 
 SMTP tanımlı değilse giriş kodları geliştirme ortamında sunucu günlüğüne yazılır.
+- Prisma istemcisi `src/generated/prisma` altına üretilir; `pnpm install` sonrası kendiliğinden oluşur.

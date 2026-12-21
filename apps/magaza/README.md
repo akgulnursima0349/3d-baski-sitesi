@@ -4,6 +4,7 @@ Next.js 16 (App Router), PostgreSQL ve Prisma ile yazılmış satış sitesi.
 
 ## Özellikler
 
+- Girişte atölyedeki iki nozullu yazıcının koddan üretilmiş 3B modeli ve iki renkli baskı animasyonu (three.js; WebGL yoksa çizim gösterilir, hareket azaltma tercihine uyar)
 - Katalog, kategori ve ürün sayfaları (yapılandırılmış veri ile)
 - Çerez tabanlı sepet, asgari sipariş tutarı ve ücretsiz kargo eşiği
 - Ön bilgilendirme formu ve mesafeli satış sözleşmesi onayı (sürümüyle kaydedilir)
@@ -31,5 +32,6 @@ Yönetim paneli: `/yonetim`
 ## Notlar
 
 - Para değerleri her yerde kuruş cinsinden tam sayıdır.
+- Prisma istemcisi her uygulamada `src/generated/prisma` altına üretilir (iki uygulamanın istemcisi birbirini ezmesin diye); `pnpm install` sonrası kendiliğinden oluşur.
 - Müşteri dosyaları `UPLOAD_DIR` altında saklanır ve yalnızca yönetim oturumuyla okunur.
 - Yasal metinler `content/yasal/` altındaki taslaklardır; yayından önce hukuki inceleme gerekir.
