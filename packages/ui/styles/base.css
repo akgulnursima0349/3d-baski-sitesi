@@ -158,3 +158,28 @@ details p{color:var(--muted)}
 .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
 .reveal.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}}
+
+/* telefon */
+@media(max-width:640px){
+  section{padding:56px 0}section.tight{padding:16px 0}
+  .wrap{padding:0 18px}
+  .hero .wrap{padding-top:22px;padding-bottom:40px;gap:18px}
+  .hero p.lead{font-size:17px}
+  .hero .acts .btn{flex:1 1 auto}
+  .sec-head{margin-bottom:20px}
+  .band{padding:26px 22px;border-radius:22px}
+  .card,.entry{padding:20px}
+  .sum{position:static}
+  .line{grid-template-columns:64px 1fr}
+  .line>div:last-child{grid-column:2;text-align:left;display:flex;align-items:center;gap:12px}
+  .line>div:last-child button{margin-top:0!important}
+  .bar{height:64px}
+  nav.main{top:64px}
+  .crumbs{margin-top:18px}
+  details summary{font-size:16px}
+  footer{padding:44px 0 24px}
+}
+.ph{position:relative}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s}
+.ph.has img{opacity:1}
+.ph.opt:not(.has){display:none}

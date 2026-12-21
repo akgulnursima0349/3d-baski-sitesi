@@ -68,12 +68,12 @@ export function ageArtSvg(slug: string, color: string): string {
 }
 
 export const ADAPT_MODES: [string, string][] = [
-  ["Standart", "Altı şekilli, renkli eşleştirme tahtası. Parçalar yutulamayacak boyutta."],
-  ["Büyük parça", "Aynı tema üç büyük parçayla: tutması ve yerleştirmesi daha kolay."],
-  ["Dokunsal yüzey", "Her şeklin üstünde farklı doku var; parmakla ayırt edilebilir."],
-  ["Az görsel uyaran", "Tek renk, desensiz ve sade tahta; dikkati dağıtmaz."],
-  ["İnce motor desteği", "Her parçada tutma kulpu var, yuvalar daha geniş."]
-];
+  ["Standart", "Altı şekilli, renkli eşleştirme tahtası. Çocuk her şekli kendi yuvasına yerleştirir."],
+  ["Büyük parça", "Aynı oyun üç büyük parçayla: tutması ve yerleştirmesi daha kolay."],
+  ["Dokulu yüzey", "Her şeklin üstünde farklı bir doku var; çocuk parmağıyla dokunarak ayırt eder."],
+  ["Sade renkler", "Tek renk ve desensiz tahta; kalabalık görüntüden yorulan çocuklar için."],
+  ["Tutma kulplu", "Her parçada kolay tutulan bir kulp var, yuvalar daha geniş."]
+]
 
 export function adaptArtSvg(mode: number): string {
   const shapes: ((x: number, y: number, r: number) => string)[] = [
@@ -111,4 +111,20 @@ export function adaptArtSvg(mode: number): string {
     if (!plain && mode !== 4) out += `<g transform="translate(358 44) rotate(16)"><g fill="#00000022" transform="translate(-2 2)">${shapes[4]!(0, 0, 22)}</g><g fill="${cols[4]}">${shapes[4]!(0, 0, 22)}</g></g>`;
   }
   return `<svg viewBox="0 0 400 272">${defs}${out}</svg>`;
+}
+
+/** Örnek kutunun içindekiler çizimi (fotoğraf gelene kadar). */
+export function boxContentsSvg(): string {
+  return `<svg viewBox="0 0 520 400" role="img" aria-label="Örnek kutunun içindekiler">
+  <rect x="10" y="20" width="500" height="360" rx="34" fill="#f6e5d2"/>
+  <g transform="translate(40 60)"><rect width="230" height="160" rx="18" fill="#e2c6a8"/>
+    ${([[0, 0, "#e9a23b"], [1, 0, "#e98a5a"], [2, 0, "#e9a23b"], [0, 1, "#e98a5a"], [1, 1, "#e9a23b"], [2, 1, "#e98a5a"]] as const).map(([c, r, f]) => `<rect x="${12 + c * 70}" y="${12 + r * 70}" width="64" height="64" rx="10" fill="${f}"/>`).join("")}
+    <ellipse cx="115" cy="84" rx="58" ry="36" fill="#00000022"/><circle cx="163" cy="58" r="21" fill="#00000022"/></g>
+  <g transform="translate(290 50)"><rect width="190" height="190" rx="22" fill="#e2c6a8"/>
+    <ellipse cx="60" cy="62" rx="36" ry="22" fill="#c9a98a"/><circle cx="92" cy="48" r="13" fill="#c9a98a"/>
+    <path d="M120 140l24-44 24 44z" fill="#c9a98a"/><circle cx="56" cy="140" r="26" fill="#c9a98a"/>
+    <g transform="translate(-6 -8)"><ellipse cx="60" cy="62" rx="36" ry="22" fill="#3f8f7b"/><circle cx="92" cy="48" r="13" fill="#3f8f7b"/></g></g>
+  <g transform="translate(70 250) rotate(-4)"><rect width="200" height="110" rx="14" fill="#fffdf8" stroke="#f0e2d2" stroke-width="2"/><rect x="16" y="16" width="38" height="38" rx="10" fill="#fde4d3"/><path d="M68 26h110M68 42h80M16 74h160M16 90h120" stroke="#e4d1bd" stroke-width="7" stroke-linecap="round"/></g>
+  <g transform="translate(320 270)"><ellipse cx="50" cy="40" rx="48" ry="30" fill="#b3561f"/><ellipse cx="50" cy="34" rx="48" ry="30" fill="#e98a5a"/><circle cx="94" cy="18" r="20" fill="#e98a5a"/><circle cx="98" cy="13" r="3.5" fill="#3d332d"/></g>
+  </svg>`;
 }

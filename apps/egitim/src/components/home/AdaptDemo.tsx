@@ -10,15 +10,16 @@ export function AdaptDemo() {
   return (
     <>
       <div>
-        <span className="eyebrow">Özel eğitim katmanı</span>
-        <h2 style={{ marginTop: 10 }}>Aynı tema, çocuğuna uyan biçimde</h2>
-        <p>Tanı sormuyoruz. Sen çocuğunun hangi materyalle daha rahat çalıştığını seçiyorsun; aynı şekil eşleştirme tahtasını daha büyük, dokulu, sade ya da tutma kulplu basıyoruz.</p>
+        <span className="eyebrow">Özel eğitim alan çocuklar için</span>
+        <h2 style={{ marginTop: 10 }}>Parçaları çocuğuna göre değiştirebiliyoruz</h2>
+        <p>3D yazıcıyla bastığımız için aynı oyunu farklı biçimlerde üretebiliyoruz. Çocuğun büyük parçayla, dokunarak ya da az renkle daha rahat çalışıyorsa bunu seçmen yeterli. Tanı ya da rapor istemiyoruz.</p>
+        <p className="hint" style={{ margin: 0 }}>Aşağıdaki düğmelere basarak aynı şekil tahtasının farklı hallerini gör.</p>
         <div className="tabs" role="tablist" aria-label="Uyarlama örnekleri">
           {ADAPT_MODES.map(([name], i) => (
             <button key={name} type="button" role="tab" aria-selected={i === mode} aria-controls="adapt-panel" onClick={() => setMode(i)}>{name}</button>
           ))}
         </div>
-        <p><a href="/ozel-egitim">Özel eğitim katmanının ayrıntıları →</a></p>
+        <p style={{ marginTop: 4 }}><a href="/ozel-egitim">Ayrıntılı bilgi →</a></p>
       </div>
       <div className="vis" id="adapt-panel" role="tabpanel">
         <div role="img" aria-label={`${current[0]} uyarlaması`} dangerouslySetInnerHTML={{ __html: adaptArtSvg(mode) }} />

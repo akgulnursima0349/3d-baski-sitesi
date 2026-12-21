@@ -3,6 +3,7 @@ import { db } from "@/lib/db";
 import { isFlagOn } from "@/lib/env";
 import { ProductCard } from "@/components/ui";
 import { PrinterHero } from "@/components/hero/PrinterHero";
+import { Photo } from "@/components/Photo";
 import { FAQ } from "./sss/faq";
 
 export const dynamic = "force-dynamic";
@@ -101,6 +102,7 @@ export default async function Home() {
       <section className="alt">
         <div className="wrap">
           <div className="sec-head"><div><span className="eyebrow">Parça yaptırma</span><h2>Fotoğraftan kapına üç adım</h2></div></div>
+          <Photo src="/img/parca-yaptir.jpg" alt="Kırık plastik parça ile 3D yazıcıda basılmış yenisi yan yana" className="widepic" />
           <div className="flow">
             <div><h3>Fotoğraf ve ölçü gönder</h3><p>Parçanın önden, yandan ve üstten fotoğrafını yanına cetvel koyarak çek, ölçüleri yaz.</p></div>
             <div><h3>Teklifini al</h3><p>Modeli çizip gram ve baskı süresine göre fiyatı 24 saat içinde e-posta ya da WhatsApp ile iletiriz.</p></div>

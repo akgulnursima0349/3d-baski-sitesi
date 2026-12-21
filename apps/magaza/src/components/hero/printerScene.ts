@@ -530,7 +530,8 @@ export function buildPrinter() {
 export function createPrinterHero(canvas: HTMLCanvasElement, opts: HeroOptions = {}) {
   const reduced = !!opts.reducedMotion;
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+  const coarse = !!(window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, coarse ? 1.5 : 1.75));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.0;
@@ -554,7 +555,7 @@ export function createPrinterHero(canvas: HTMLCanvasElement, opts: HeroOptions =
   const key = new THREE.DirectionalLight(0xffffff, 2.4);
   key.position.set(-5, 11, 8);
   key.castShadow = true;
-  key.shadow.mapSize.set(1024, 1024);
+  key.shadow.mapSize.set(coarse ? 512 : 1024, coarse ? 512 : 1024);
   key.shadow.camera.left = -6; key.shadow.camera.right = 6;
   key.shadow.camera.top = 9; key.shadow.camera.bottom = -3;
   key.shadow.camera.near = 1; key.shadow.camera.far = 30;
