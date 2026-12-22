@@ -104,7 +104,7 @@ V.anasayfa = () => `
 
 <section class="alt"><div class="wrap">
   <div class="sec-head"><div><span class="eyebrow">Parça yaptırma</span><h2>Fotoğraftan kapına üç adım</h2></div></div>
-  <div class="ph opt widepic"><img src="img/parca-yaptir.jpg" alt="Kırık plastik parça ile 3D yazıcıda basılmış yenisi yan yana" loading="lazy" onerror="this.parentNode.remove()" onload="this.parentNode.classList.add('has')"></div>
+  <div class="ph opt widepic"><img src="img/parca-yaptir.jpg" alt="Kırık plastik parça ile 3D yazıcıda basılmış yenisi yan yana" onerror="this.parentNode.remove()" onload="this.parentNode.classList.add('has')"></div>
   <div class="flow">
     <div><h3>Fotoğraf ve ölçü gönder</h3><p>Parçanın önden, yandan ve üstten fotoğrafını yanına cetvel koyarak çek, ölçüleri yaz.</p></div>
     <div><h3>Teklifini al</h3><p>Modeli çizip gram ve baskı süresine göre fiyatı 24 saat içinde e-posta ya da WhatsApp ile iletiriz.</p></div>
