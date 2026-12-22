@@ -112,6 +112,7 @@ section.plain{border-bottom:0}
 .facts div:first-child{padding-left:0}
 .facts div+div{border-left:1px solid var(--line-2)}
 .facts b{display:block;font-size:22px;font-weight:800;letter-spacing:-.02em}
+@media(min-width:1290px){.hero .pic{margin-right:calc((100vw - 1240px) / -2 - 24px)}}
 @media(max-width:900px){.hero .wrap{grid-template-columns:1fr;padding:0}.hero .txt{padding:36px 18px 32px}.hero .pic{border-left:0;border-top:1px solid var(--line);min-height:0;aspect-ratio:16/11}}
 
 /* adımlar */

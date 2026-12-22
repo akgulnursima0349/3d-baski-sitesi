@@ -82,7 +82,7 @@ V.anasayfa = () => `
 
 <section><div class="wrap">
   <div class="sec-head"><h2>Hazır ürünler</h2><div class="cats">${visibleCats().map((c) => `<a class="chip" href="#kategori-${c.slug}">${esc(c.name)}</a>`).join("")}</div></div>
-  <div class="grid g4">${PRODUCTS.filter((p) => p.featured).map(prodCard).join("")}</div>
+  <div class="grid g4">${[...PRODUCTS.filter((p) => p.featured && !C(p.cat).gated), ...PRODUCTS.filter((p) => !p.featured && !C(p.cat).gated)].slice(0, 8).map(prodCard).join("")}</div>
   <div style="margin-top:36px"><a class="btn sec" href="#urunler">Tüm ürünleri gör</a></div>
 </div></section>
 
