@@ -65,7 +65,7 @@ V.anasayfa = () => `
     <h1>Kırılan parçayı ölçüyor, aynısını basıyoruz.</h1>
     <p class="lead">Dolap kulpu, çamaşır makinesi mandalı, araç içi klips. Fotoğrafını ve ölçüsünü gönderin, 24 saat içinde fiyatını söyleyelim.</p>
     <div class="btn-row"><a class="btn big" href="#parcani-yaptir">Parçanı yaptır</a><a class="btn sec big" href="#urunler">Hazır ürünlere bak</a></div>
-    <div class="facts"><div><b>24 saat</b><span class="mono">içinde fiyat</span></div><div><b>2 – 5 gün</b><span class="mono">içinde kargoda</span></div><div><b>5 malzeme</b><span class="mono">PLA'dan PA-CF'ye</span></div></div>
+    <div class="facts"><div><b>24 saat</b><span class="mono">içinde fiyat</span></div><div><b>2 – 5 gün</b><span class="mono">içinde kargoda</span></div><div><b>5 malzeme</b><span class="mono">parçaya göre</span></div></div>
   </div>
   <figure class="pic" style="margin:0"><img src="img/parca-yaptir.jpg" alt="Kırık gri mandal ile 3D yazıcıda basılan yenisi yan yana, yeni parça kumpasla ölçülüyor">
     <figcaption class="cap"><span class="mono">Eski: kırık parça</span><span class="mono new">Yeni: ölçüsüyle basıldı</span></figcaption></figure>
