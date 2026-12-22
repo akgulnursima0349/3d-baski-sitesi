@@ -41,8 +41,9 @@ const visibleCats = () => CATS;
 // Ürün fotoğrafı varsa çizimin üstüne gelir; yoksa çizim kalır.
 const PIMG = (slug, alt) => slug ? `<img class="pimg" src="img/urun-${slug}.jpg" alt="${esc(alt || "")}" loading="lazy" onerror="this.remove()" onload="this.parentNode.classList.add('has')">` : "";
 function prodCard(p) {
-  return `<a class="prod" href="#urun-${p.slug}"><div class="pic" style="background:${TINT(p.color)}">${ART(p.art, p.color)}${PIMG(p.slug, p.name)}<span class="tagm">${esc(p.mat)}</span></div>
-  <div class="info"><div class="nm">${esc(p.name)}</div><div class="mt">${p.days} iş gününde kargoda</div><div class="pr">${tl(p.price)}</div></div></a>`;
+  return `<a class="prod" href="#urun-${p.slug}"><div class="pic">${ART(p.art, p.color)}${PIMG(p.slug, p.name)}</div>
+  <div class="spec">${esc(p.size)} · ${esc(p.mat)}</div><div class="nm">${esc(p.name)}</div>
+  <div class="ft"><span class="pr">${tl(p.price)}</span><span class="mt">${p.days} günde kargoda</span></div></a>`;
 }
 const cartTotals = () => {
   const sub = S.cart.reduce((a, i) => a + i.price * i.qty, 0);
@@ -60,13 +61,44 @@ const V = {};
 
 V.anasayfa = () => `
 <section class="hero"><div class="wrap">
-  <div>
-    <span class="eyebrow">Sivas'ta 3D baskı atölyesi</span>
-    <h1>Kırılan parçanı <em>katman katman</em> yeniden üretiyoruz</h1>
-    <p class="lead">Yedek parça, ev ve araç içi ürünler, kişiye özel isimlik ve figür. Parçanın fotoğrafını gönder, ölçüsünü biz çizelim; 24 saat içinde fiyatını iletelim.</p>
-    <div class="acts"><a class="btn" href="#parcani-yaptir">Parçanı yaptır <span class="ar">→</span></a><a class="btn sec" href="#urunler">Hazır ürünlere bak</a></div>
-    <div class="facts"><div><b>24 saat</b><span>içinde fiyat teklifi</span></div><div><b>5 malzeme</b><span>PLA'dan karbon naylona</span></div><div><b>2 nozul</b><span>iki renk, tek baskıda</span></div></div>
+  <div class="txt">
+    <h1>Kırılan parçayı ölçüyor, aynısını basıyoruz.</h1>
+    <p class="lead">Dolap kulpu, çamaşır makinesi mandalı, araç içi klips. Fotoğrafını ve ölçüsünü gönderin, 24 saat içinde fiyatını söyleyelim.</p>
+    <div class="btn-row"><a class="btn big" href="#parcani-yaptir">Parçanı yaptır</a><a class="btn sec big" href="#urunler">Hazır ürünlere bak</a></div>
+    <div class="facts"><div><b>24 saat</b><span class="mono">içinde fiyat</span></div><div><b>2 – 5 gün</b><span class="mono">içinde kargoda</span></div><div><b>5 malzeme</b><span class="mono">PLA'dan PA-CF'ye</span></div></div>
   </div>
+  <figure class="pic" style="margin:0"><img src="img/parca-yaptir.jpg" alt="Kırık gri mandal ile 3D yazıcıda basılan yenisi yan yana, yeni parça kumpasla ölçülüyor">
+    <figcaption class="cap"><span class="mono">Eski: kırık parça</span><span class="mono new">Yeni: ölçüsüyle basıldı</span></figcaption></figure>
+</div></section>
+
+<section><div class="wrap">
+  <div class="sec-head"><h2>Parça yaptırmak üç adım</h2><a class="link" href="#parcani-yaptir">Hemen başla</a></div>
+  <div class="steps">
+    <div><span class="mono">Fotoğraf ve ölçü</span><b>Gönderin</b><p>Önden, yandan ve üstten üç fotoğraf. Yanına cetvel koyun ya da kumpasla ölçün.</p></div>
+    <div><span class="mono">24 saat içinde</span><b>Fiyatı onaylayın</b><p>Malzemeyi, fiyatı ve teslim gününü yazarız. Onaylarsanız ödemeyi sitede yaparsınız.</p></div>
+    <div><span class="mono">2 – 5 iş günü</span><b>Kapınızda</b><p>Basar, ölçüsünü kontrol eder, kargoya veririz.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="sec-head"><h2>Hazır ürünler</h2><div class="cats">${visibleCats().map((c) => `<a class="chip" href="#kategori-${c.slug}">${esc(c.name)}</a>`).join("")}</div></div>
+  <div class="grid g4">${PRODUCTS.filter((p) => p.featured).map(prodCard).join("")}</div>
+  <div style="margin-top:36px"><a class="btn sec" href="#urunler">Tüm ürünleri gör</a></div>
+</div></section>
+
+<section class="panel"><div class="wrap split">
+  <div><h2>Hangi malzemeyle basalım?</h2><p class="lead" style="margin:0">Parçanın nerede duracağını söyleyin, malzemeyi biz önerelim. Güneş altında kalan araç içi parça PLA ile basılmaz.</p></div>
+  <div class="matlist">${MATS.map(([n, d, h, t]) => `<div class="matrow"><b>${n}</b><div><span class="gauge" aria-hidden="true"><i style="width:${h ? Math.round(h / 110 * 100) : 0}%"></i></span><div class="mono" style="margin-top:4px">${d}</div></div><span class="mono t">${t}</span></div>`).join("")}
+  <div class="mono">Isıya dayanım değerleri yaklaşıktır.</div></div>
+</div></section>
+
+<section><div class="wrap split">
+  <div><h2>Model dosyanız var mı?</h2><p class="lead">STL ya da 3MF dosyasını yükleyin. Ölçüsünü ve tahmini fiyatını hemen görün, kesin fiyatı 24 saat içinde gönderelim.</p><a class="btn sec" href="#model-yukle">Dosya yükle</a></div>
+  <div class="modelbox"><svg viewBox="0 0 120 120" width="110" height="110" aria-hidden="true"><path d="M60 14l40 22v48L60 106 20 84V36z" fill="#f2f2ef" stroke="#141414" stroke-width="2"/><path d="M20 36l40 22 40-22M60 58v48" stroke="#141414" stroke-width="2" fill="none"/></svg>
+    <div><div style="font-weight:700">braket.stl</div><div class="mono">64,0 × 38,5 × 22,0 mm · 18,6 cm³</div><div class="mono">PETG · %25 doluluk</div><div class="est2">Tahmini fiyat aralığı</div><div class="mono">Dosyanızı yükleyince burada görünür.</div></div></div>
+</div></section>
+
+<section class="story panel"><div class="wrap split">
   <div class="stage" id="stage">
     <div class="fallback">${heroArt()}</div>
     <canvas id="x2d" aria-label="Atölyemizdeki iki nozullu 3D yazıcının, iki renkli bir saksıyı katman katman bastığı animasyon" role="img"></canvas>
@@ -74,130 +106,88 @@ V.anasayfa = () => `
     <div class="sim" aria-live="off"><div class="t"><span class="dot"></span>Baskı simülasyonu</div><div class="s">Geometrik saksı · iki renk</div>
       <div class="bar2"><i id="simBar"></i></div><div class="row"><span>Katman</span><b id="simLayer">0 / 56</b></div></div>
   </div>
-</div></section>
-
-<section class="tight"><div class="wrap">
-  <div class="trust reveal">
-    ${trust("M12 2c-3.9 0-7 3.1-7 7 0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z", "Sivas'ta üretim", "Siparişin kendi atölyemizde basılır")}
-    ${trust("M12 7v5l3 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z", "24 saatte teklif", "Fotoğraftan parçaya fiyat")}
-    ${trust("M4 7l8-4 8 4-8 4-8-4zm0 5l8 4 8-4M4 17l8 4 8-4", "Doğru malzeme", "Güneşe, ısıya, yüke göre seçim")}
-    ${trust("M20 12a8 8 0 1 1-2.3-5.7M20 4v4h-4M9 12l2 2 4-4", "Ölçü tutmazsa yeniden", "Hatalı baskıda ücretsiz yeniden basım")}
+  <div>
+    <h2>Sivas'ta, bir baba ve kızın atölyesi</h2>
+    <p>Evde küçük bir plastik parça kırıldığında çoğu zaman ya cihazın tamamını değiştirmek ya da haftalarca yedek parça beklemek gerekiyor. Biz o parçayı ölçüp yeniden basıyoruz.</p>
+    <p>Her işi kendimiz çiziyor, kendimiz basıyor, paketlemeden önce ölçüsünü kontrol ediyoruz. Yanda gördüğünüz, atölyemizdeki iki nozullu yazıcının bir saksıyı katman katman basışı.</p>
+    <a class="link" href="#sss">Merak edilenler</a>
   </div>
 </div></section>
 
-<section><div class="wrap">
-  <div class="sec-head"><div><span class="eyebrow">Nasıl sipariş verilir</span><h2>Üç yoldan sipariş verebilirsin</h2></div><p>Hazır ürünü hemen al, ya da elindeki parçayı ve dosyayı bize getir.</p></div>
-  <div class="grid g3">
-    ${entry("#urunler", "01", "Hazır ürünler", "Kulp, askı, klips, düzenleyici ve hediyelik ürünleri hemen sipariş et.", "M6 14h28v18H6zM10 8h20v6H10z")}
-    ${entry("#parcani-yaptir", "02", "Parçanı yaptır", "Kırık parçanın 3 fotoğrafını ve ölçüsünü gönder; modeli biz çizer, fiyat veririz.", "M8 30l12-20 12 20zM20 18v6")}
-    ${entry("#model-yukle", "03", "Model yükle, fiyat al", "STL dosyan varsa yükle, gram ve süreye göre tahmini fiyatı hemen gör.", "M20 6l14 8v12l-14 8-14-8V14zM20 22v12M6 14l14 8 14-8")}
-  </div>
-</div></section>
-
-<section class="alt"><div class="wrap">
-  <div class="sec-head"><div><span class="eyebrow">Atölyeden</span><h2>Öne çıkanlar</h2></div><a class="btn sec" href="#urunler">Tüm ürünler <span class="ar">→</span></a></div>
-  <div class="grid g4">${PRODUCTS.filter((p) => p.featured).map(prodCard).join("")}</div>
-</div></section>
-
-<section><div class="wrap">
-  <div class="sec-head"><div><span class="eyebrow">Malzemeler</span><h2>Her parçaya uygun filament</h2></div><p>Mutfakta, güneş alan araç içinde ya da yük taşıyan yerde aynı plastik kullanılmaz. Malzemeyi parçanın işine göre seçiyoruz.</p></div>
-  <div class="mats">${MATS.map(matCard).join("")}</div>
-</div></section>
-
-<section class="alt"><div class="wrap">
-  <div class="sec-head"><div><span class="eyebrow">Parça yaptırma</span><h2>Fotoğraftan kapına üç adım</h2></div></div>
-  <div class="ph opt widepic"><img src="img/parca-yaptir.jpg" alt="Kırık plastik parça ile 3D yazıcıda basılmış yenisi yan yana" onerror="this.parentNode.remove()" onload="this.parentNode.classList.add('has')"></div>
-  <div class="flow">
-    <div><h3>Fotoğraf ve ölçü gönder</h3><p>Parçanın önden, yandan ve üstten fotoğrafını yanına cetvel koyarak çek, ölçüleri yaz.</p></div>
-    <div><h3>Teklifini al</h3><p>Modeli çizip gram ve baskı süresine göre fiyatı 24 saat içinde e-posta ya da WhatsApp ile iletiriz.</p></div>
-    <div><h3>Onayla, kapına gelsin</h3><p>Teklifi sitede onaylayıp ödersin, basıp kargolarız. İlk siparişlerde ölçüyü prova baskıyla teyit ederiz.</p></div>
-  </div>
-</div></section>
-
-<section id="sss"><div class="wrap faqwrap">
-  <div><span class="eyebrow">Yardım</span><h2 style="margin-top:10px">Sık sorulan sorular</h2><p class="hint">Cevabını bulamadığın soruyu WhatsApp'tan sorabilirsin.</p></div>
-  <div>${faq().map(([q, a]) => `<details><summary>${q}</summary><p style="margin-top:10px">${a}</p></details>`).join("")}</div>
-</div></section>
-
-<section style="padding-top:0"><div class="wrap">
-  <div class="band reveal"><div><h2>Parçan kırıldı mı?</h2><p>Fotoğrafını çek, ölçüsünü yaz. Modelini çizip 24 saat içinde fiyatını gönderelim.</p></div>
-  <div class="acts"><a class="btn" href="#parcani-yaptir">Parçanı yaptır <span class="ar">→</span></a><a class="btn sec" href="#model-yukle">STL yükle</a></div></div>
+<section class="plain" id="sss"><div class="wrap faqwrap">
+  <div><h2>Sık sorulanlar</h2><p class="hint" style="font-size:16px">Cevabını bulamadığınız soruyu WhatsApp'tan sorabilirsiniz.</p></div>
+  <div>${faq().map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join("")}</div>
 </div></section>`;
 
 const MATS = [
-  ["PLA", "#e8590c", "Ev içi, dekor ve hediye ürünleri.", 2, 1, 1],
-  ["PETG", "#2f6fdb", "Mutfak ve banyo, darbe alan parçalar.", 3, 2, 2],
-  ["ASA", "#5e636a", "Güneş alan araç içi ve dış mekân.", 3, 3, 4],
-  ["TPU", "#1d9c86", "Esnek: lens kapağı, ped, conta.", 2, 2, 3],
-  ["PA-CF", "#2b2f34", "Yük taşıyan ve sağlam parçalar.", 4, 4, 3]
+  ["PLA", "Ev içi, dekor, düzenleyici", 55, "~55 °C"],
+  ["PETG", "Kulp, mandal, mutfak ve banyo", 70, "~70 °C"],
+  ["ASA", "Araç içi, balkon, güneş alan yer", 95, "~95 °C"],
+  ["PA-CF", "Yük taşıyan, sağlam parça", 105, "~105 °C"],
+  ["TPU", "Esnek: kapak, ped, conta", 0, "esnek"]
 ];
-function matCard([n, c, d, str, heat, uv]) {
-  const m = (label, v) => `<div class="meter"><span>${label}</span><i>${[1, 2, 3, 4].map((k) => `<span class="${k <= v ? "on" : ""}"></span>`).join("")}</i></div>`;
-  return `<div class="mat"><div class="sw" style="background:${c}"></div><b>${n}</b><p>${d}</p>${m("Dayanım", str)}${m("Isı", heat)}${m("Güneş", uv)}</div>`;
-}
-function trust(path, t, d) {
-  return `<div><svg viewBox="-7 -7 38 38" fill="none" stroke="#c2410c" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="-7" y="-7" width="38" height="38" rx="12" fill="#fde9dc" stroke="none"/><path d="${path}"/></svg><span><b>${t}</b><span>${d}</span></span></div>`;
-}
-function entry(href, n, t, d, path) {
-  return `<a class="card entry" href="${href}"><span class="num">${n}</span><span class="ic"><svg viewBox="0 0 40 40" width="30" height="30" aria-hidden="true"><path d="${path}" fill="none" stroke="#c2410c" stroke-width="2.6" stroke-linejoin="round"/></svg></span><h3>${t}</h3><p>${d}</p><span class="go">Başla</span></a>`;
-}
 function faq() {
   return [
     ["Hangi parçaları yapabiliyorsunuz?", "Ev aletlerinin plastik kulp, mandal, kapak ve tutucuları; araç içi döşeme klipsi, kapak ve tutucular; mobilya ve atölye parçaları. Fren, direksiyon, emniyet kemeri, hava yastığı çevresi ve motor bölmesi parçalarını güvenlik nedeniyle basmıyoruz."],
     ["Hangi malzemeyi kullanıyorsunuz?", "Ev içi ürünlerde PLA veya PETG, sıcak araç içinde güneşe dayanıklı PETG veya ASA, esnek parçalarda TPU, yük taşıyan parçalarda karbon takviyeli naylon (PA-CF)."],
     ["Ne kadar sürede gelir?", "Hazır ürünler 2 ila 5 iş gününde kargoda. Kişiye özel parçalarda süre teklifte yazar."],
     ["Kişiye özel ürünü iade edebilir miyim?", "Size özel ölçüyle üretilen ürünlerde cayma hakkı yoktur. Ama ürün hatalıysa ya da teklifte yazan ölçü payının dışındaysa ücretsiz yeniden basarız."],
-    ["Fotoğraftan figür birebir aynı olur mu?", "Birebir olmaz. Baskıdan önce önizlemeyi onayına sunarız; beğenmezsen ödeme yapmazsın."]
+    ["Fotoğraftan figür birebir aynı olur mu?", "Birebir olmaz. Baskıdan önce önizlemeyi onayınıza sunarız; beğenmezseniz ödeme yapmazsınız."]
   ];
 }
 function heroArt() {
   return `<svg viewBox="0 0 420 340" role="img" aria-label="Bir parçayı basan 3D yazıcı">
-  <rect x="40" y="20" width="340" height="300" rx="22" fill="#fffdf9" stroke="#e2ddd3" stroke-width="2"/>
+  <rect x="40" y="20" width="340" height="300" rx="22" fill="#fff" stroke="#d8d8d2" stroke-width="2"/>
   <rect x="60" y="40" width="16" height="260" rx="6" fill="#d8d3ca"/><rect x="344" y="40" width="16" height="260" rx="6" fill="#d8d3ca"/>
   <rect x="60" y="110" width="300" height="14" rx="6" fill="#9fb0c6"/>
   <g><rect x="186" y="92" width="58" height="50" rx="8" fill="#2b2f34"/><rect x="206" y="142" width="18" height="16" fill="#1b1f24"/><path d="M211 158h8l-4 9z" fill="#f0a43a"/><circle cx="196" cy="104" r="4" fill="#22a06b"/></g>
   <rect x="96" y="262" width="228" height="12" rx="4" fill="#1b1f24"/><rect x="84" y="274" width="252" height="22" rx="6" fill="#d8d3ca"/>
-  <g fill="#e8590c"><rect x="150" y="246" width="120" height="16" rx="3"/><rect x="160" y="230" width="100" height="16" rx="3" opacity=".9"/><rect x="170" y="214" width="80" height="16" rx="3" opacity=".8"/><rect x="185" y="198" width="50" height="16" rx="3" opacity=".7"/><rect x="200" y="182" width="20" height="16" rx="3" opacity=".55"/></g>
+  <g fill="#c93a1c"><rect x="150" y="246" width="120" height="16" rx="3"/><rect x="160" y="230" width="100" height="16" rx="3" opacity=".9"/><rect x="170" y="214" width="80" height="16" rx="3" opacity=".8"/><rect x="185" y="198" width="50" height="16" rx="3" opacity=".7"/><rect x="200" y="182" width="20" height="16" rx="3" opacity=".55"/></g>
   <path d="M215 167v12" stroke="#f0a43a" stroke-width="3" stroke-dasharray="3 3"/>
   <g font-family="Inter,sans-serif" font-size="13" fill="#5b6470"><text x="290" y="200">katman katman</text><path d="M286 196h-24" stroke="#9fb0c6" stroke-width="1.5"/></g>
   </svg>`;
 }
 
-V.urunler = (catSlug) => {
+V.urunler = (catSlug, q) => {
   const cat = catSlug ? C(catSlug) : null;
-  const list = PRODUCTS.filter((p) => !cat || p.cat === cat.slug);
-  return `<div class="wrap">
+  const term = (q || "").trim().toLocaleLowerCase("tr");
+  const list = PRODUCTS.filter((p) => (!cat || p.cat === cat.slug) && (!term || (p.name + " " + p.desc).toLocaleLowerCase("tr").includes(term)));
+  return `<div class="wrap" style="padding-bottom:72px">
   <div class="crumbs"><a href="#anasayfa">Ana sayfa</a> / ${cat ? `<a href="#urunler">Ürünler</a> / ${esc(cat.name)}` : "Ürünler"}</div>
-  <h1>${cat ? esc(cat.name) : "Tüm ürünler"}</h1>
-  <p class="hint">${cat ? esc(cat.desc) : "Hazır ürünlerimiz. Aradığını bulamazsan parçanı yaptırabilirsin."}</p>
-  <div class="cats" style="margin:18px 0 22px"><a class="chip ${cat ? "" : "on"}" href="#urunler">Tümü</a>${visibleCats().map((c) => `<a class="chip ${cat && cat.slug === c.slug ? "on" : ""}" href="#kategori-${c.slug}">${esc(c.name)}</a>`).join("")}</div>
+  <div class="pagehead"><h1>${term ? `“${esc(q.trim())}” için sonuçlar` : cat ? esc(cat.name) : "Hazır ürünler"}</h1><p>${cat ? esc(cat.desc) : "Siparişinize göre basılan hazır ürünler. Aradığınızı bulamazsanız parçanızı ölçüsüne göre yaptırabilirsiniz."}</p></div>
+  <div class="cats" style="margin:0 0 28px"><a class="chip ${cat ? "" : "on"}" href="#urunler">Tümü</a>${visibleCats().map((c) => `<a class="chip ${cat && cat.slug === c.slug ? "on" : ""}" href="#kategori-${c.slug}">${esc(c.name)}</a>`).join("")}</div>
   ${cat && cat.gated ? `<div class="note">Bu kategori, ödeme kuruluşunun onayından sonra satışa açılacak. Önizlemede ürünler görünür ama sepete eklenemez. Silahın ana parçaları, susturucu, şarjör ve lazer nişangah hiçbir zaman basılmaz.</div>` : ""}
-  <div class="grid g4" style="padding-bottom:48px">${list.map(prodCard).join("")}</div></div>`;
+  ${list.length ? `<div class="grid g4">${list.map(prodCard).join("")}</div>` : `<div class="custom" style="margin-top:0"><div><b>Bu aramaya uyan ürün yok.</b><p>Parçanın fotoğrafını ve ölçüsünü gönderin, aynısını basalım.</p></div><a class="btn" href="#parcani-yaptir">Parçanı yaptır</a></div>`}</div>`;
 };
 
 V.urun = (slug) => {
   const p = P(slug); if (!p) return notFound();
   const cat = C(p.cat);
   const gated = cat.gated;
+  const heat = { PLA: "~55 °C", PETG: "~70 °C", ASA: "~95 °C", "PA-CF": "~105 °C" }[p.mat];
+  const related = PRODUCTS.filter((r) => r.cat === p.cat && r.slug !== p.slug).slice(0, 4);
   return `<div class="wrap">
   <div class="crumbs"><a href="#anasayfa">Ana sayfa</a> / <a href="#kategori-${cat.slug}">${esc(cat.name)}</a> / ${esc(p.name)}</div>
   <div class="pp">
-    <div class="pic" style="background:${TINT(p.color)}">${ART(p.art, p.color)}${PIMG(p.slug, p.name)}</div>
+    <div class="pic">${ART(p.art, p.color)}${PIMG(p.slug, p.name)}</div>
     <div>
-      <h1 style="font-size:clamp(26px,3.4vw,38px)">${esc(p.name)}</h1>
-      <div class="price">${tl(p.price)}</div><div class="hint">KDV dahil · ${p.days} iş gününde kargoda</div>
-      <p style="margin-top:16px">${esc(p.desc)}</p>
-      <dl><dt>Malzeme</dt><dd>${esc(p.mat)}</dd><dt>Ölçü</dt><dd>${esc(p.size)}</dd><dt>Üretim</dt><dd>Sivas'ta, siparişe göre basılır</dd></dl>
-      ${p.custom ? `<div class="note blue">Bu ürün siparişine göre ölçülendirilir. Sipariş notuna ölçü ya da model bilgisini yaz. Kişiye özel üretildiği için cayma hakkı kapsamında iade alınmaz; hatalı üründe ücretsiz yeniden basarız.</div>` : ""}
+      <div class="stock">Siparişe basılır · ${p.days} iş gününde kargoda</div>
+      <h1>${esc(p.name)}</h1>
+      <div class="price">${tl(p.price)}<small>KDV dahil</small></div>
+      <p class="desc">${esc(p.desc)}</p>
+      <dl class="specs"><div><dt>Ölçü</dt><dd>${esc(p.size)}</dd></div><div><dt>Malzeme</dt><dd>${esc(p.mat)}${heat ? `, ısıya dayanım ${heat}` : ""}</dd></div><div><dt>Üretim</dt><dd>Sivas'ta, siparişinize göre basılır</dd></div></dl>
+      ${p.custom ? `<div class="note blue">Bu ürün siparişinize göre ölçülendirilir. Sipariş notuna ölçü ya da model bilgisini yazın. Kişiye özel üretildiği için cayma hakkı kapsamında iade alınmaz; hatalı üründe ücretsiz yeniden basarız.</div>` : ""}
       ${p.loadBearing ? `<div class="note">Yük taşıyan parça. Karbon takviyeli naylonla basılır ve satıştan önce atışta test edilir. Atıştan önce montajı kontrol edin.</div>` : ""}
       ${gated ? `<div class="note">Bu ürün silah veya silah parçası değildir; ateşli silahın işleyişine etki etmez. Kategori ödeme kuruluşu onayından sonra satışa açılacak.</div>` : ""}
       <div class="field" style="margin-top:18px"><label for="note-${p.slug}">Sipariş notu <span class="hint">(isteğe bağlı)</span></label><input id="note-${p.slug}" data-k placeholder="Renk tercihi, araç modeli, ölçü..."></div>
-      <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+      <div class="btn-row">
         <div class="qty"><button type="button" data-q="-1" aria-label="Azalt">−</button><span id="qv">1</span><button type="button" data-q="1" aria-label="Artır">+</button></div>
-        <button id="add" ${gated ? "disabled" : ""}>${gated ? "Yakında satışta" : "Sepete ekle"}</button>
+        <button id="add" style="flex:1;min-width:180px" ${gated ? "disabled" : ""}>${gated ? "Yakında satışta" : "Sepete ekle"}</button>
       </div>
+      <div class="custom"><div><b>Sizin parçanız farklı mı?</b><p>Ölçüsünü yazın, aynısını sizin ölçünüze basalım.</p></div><a class="link" href="#parcani-yaptir">Ölçüye göre yaptır</a></div>
     </div>
-  </div></div>`;
+  </div></div>
+  ${related.length ? `<section style="border-top:1px solid var(--line);border-bottom:0"><div class="wrap"><h2>${esc(cat.name)} kategorisinden</h2><div class="grid g4" style="margin-top:24px">${related.map(prodCard).join("")}</div></div></section>` : ""}`;
 };
 function bindUrun(slug) {
   const p = P(slug); if (!p) return;
@@ -213,7 +203,7 @@ function bindUrun(slug) {
 
 V.sepet = () => {
   const t = cartTotals();
-  if (!S.cart.length) return `<div class="wrap" style="padding:48px 20px"><h1>Sepetin boş</h1><p>Hazır ürünlere göz atabilir ya da parçanı yaptırabilirsin.</p><a class="btn" href="#urunler">Ürünlere git</a></div>`;
+  if (!S.cart.length) return `<div class="wrap" style="padding:48px 20px"><h1>Sepetin boş</h1><p>Hazır ürünlere göz atabilir ya da parçanızı yaptırabilirsiniz.</p><a class="btn" href="#urunler">Ürünlere git</a></div>`;
   const under = t.sub < SITE.minOrder;
   return `<div class="wrap"><div class="crumbs"><a href="#anasayfa">Ana sayfa</a> / Sepet</div><h1>Sepet</h1>
   <div class="two"><div>${S.cart.map((i, n) => `<div class="line"><div class="thumb" style="background:${TINT(i.color)}">${ART(i.art, i.color)}${PIMG(i.slug, i.name)}</div>
@@ -249,7 +239,7 @@ V.odeme = () => {
     <h3 style="margin-top:10px">Sözleşmeler</h3>
     <div class="legalbox"><strong>Ön bilgilendirme formu (özet, taslak)</strong><ul>${items}</ul>Kargo: ${t.ship ? tl(t.ship) : "ücretsiz"} · Toplam: ${tl(t.tot)} (KDV dahil). Katalog ürünlerinde teslimden itibaren 14 gün cayma hakkın var. Kişiye özel üretilen ürünlerde cayma hakkı yoktur; ayıplı mal hakların her üründe geçerlidir. Satıcı bilgileri şirket açılınca eklenecek.</div>
     <label class="check"><input type="checkbox" id="co-on"> Ön bilgilendirme formunu okudum.</label>
-    <div class="legalbox" style="margin-top:10px"><strong>Mesafeli satış sözleşmesi (taslak)</strong><p>Bu sözleşme, sitemizden verdiğin siparişin satış ve teslim koşullarını 6502 sayılı Tüketicinin Korunması Hakkında Kanun ve Mesafeli Sözleşmeler Yönetmeliği'ne göre düzenler. Tam metin avukat onayından sonra burada yer alacak.</p></div>
+    <div class="legalbox" style="margin-top:10px"><strong>Mesafeli satış sözleşmesi (taslak)</strong><p>Bu sözleşme, sitemizden verdiğiniz siparişin satış ve teslim koşullarını 6502 sayılı Tüketicinin Korunması Hakkında Kanun ve Mesafeli Sözleşmeler Yönetmeliği'ne göre düzenler. Tam metin avukat onayından sonra burada yer alacak.</p></div>
     <label class="check"><input type="checkbox" id="co-ms"> Mesafeli satış sözleşmesini onaylıyorum.</label>
     <h3 style="margin-top:22px">Ödeme</h3>
     <div class="note blue">Önizlemede ödeme deneme modunda. Gerçek sitede bu adımda iyzico'nun güvenli ödeme sayfası açılacak; kart bilgileri bizim sitemize hiç gelmeyecek.</div>
@@ -267,7 +257,7 @@ function bindOdeme() {
     const err = $("#co-err");
     if (need.length) { err.textContent = "Lütfen tüm alanları doldur."; $("#" + need[0]).focus(); return; }
     if (!/^\S+@\S+\.\S+$/.test($("#co-mail").value)) { err.textContent = "E-posta adresini kontrol et."; $("#co-mail").focus(); return; }
-    if (!$("#co-on").checked || !$("#co-ms").checked) { err.textContent = "Devam etmek için iki sözleşme kutusunu da işaretle."; return; }
+    if (!$("#co-on").checked || !$("#co-ms").checked) { err.textContent = "Devam etmek için iki sözleşme kutusunu da işaretleyin."; return; }
     const t = cartTotals();
     const no = nextNo("o");
     S.orders.unshift({ no, date: today(), items: S.cart.map((i) => ({ name: i.name, qty: i.qty, price: i.price, custom: i.custom })), total: t.tot, status: "Ödendi (deneme)",
@@ -282,7 +272,7 @@ function bindOdeme() {
 V.siparis = (no) => {
   const o = S.orders.find((x) => x.no === no); if (!o) return notFound();
   return `<div class="wrap" style="padding:48px 20px;max-width:760px">
-  <div class="note green" style="font-size:17px">Siparişin alındı. Sipariş numaran <strong>${esc(o.no)}</strong>.</div>
+  <div class="note green" style="font-size:17px">Siparişiniz alındı. Sipariş numaranız <strong>${esc(o.no)}</strong>.</div>
   <h1 style="margin-top:20px">Teşekkürler, ${esc(o.name.split(" ")[0])}</h1>
   <p>Siparişin üretime alındığında ve kargoya verildiğinde e-posta ile haber vereceğiz. Ön bilgilendirme formu ve sözleşme e-postana gönderilecek.</p>
   <div class="card sum">${o.items.map((i) => `<div><span>${esc(i.name)} × ${i.qty}</span><span>${tl(i.price * i.qty)}</span></div>`).join("")}<div class="tot"><span>Toplam</span><span>${tl(o.total)}</span></div></div>
@@ -293,9 +283,10 @@ V.siparis = (no) => {
 let files = [];
 const PSTEPS = ["Parça", "Fotoğraflar", "Ölçüler", "Malzeme", "İletişim"];
 let pstep = 0;
-V["parcani-yaptir"] = () => `<div class="wrap" style="max-width:820px;padding-bottom:48px">
+V["parcani-yaptir"] = () => `<div class="wrap">
   <div class="crumbs"><a href="#anasayfa">Ana sayfa</a> / Parçanı yaptır</div>
-  <h1>Parçanı yaptır</h1><p class="hint">Kırılan ya da kaybolan parçanın fotoğrafını ve ölçüsünü gönder; modeli biz çizelim, 24 saat içinde fiyat verelim.</p>
+  <div class="pagehead"><h1>Parçanı yaptır</h1><p>Model dosyanız olmasa da olur. Fotoğraf ve ölçü yeterli; çizimi biz yaparız, 24 saat içinde fiyatı yazarız. Ödemeyi yalnızca fiyatı onaylarsanız yaparsınız.</p></div>
+  <div class="formwrap"><div>
   <div class="stepper">${PSTEPS.map((s, i) => `<span class="${i < pstep ? "done" : i === pstep ? "on" : ""}">${i + 1}. ${s}</span>`).join("")}</div>
   <form id="pf" novalidate>
    <div data-s="0" ${pstep !== 0 ? "hidden" : ""}>
@@ -307,14 +298,14 @@ V["parcani-yaptir"] = () => `<div class="wrap" style="max-width:820px;padding-bo
    </div>
    <div data-s="1" ${pstep !== 1 ? "hidden" : ""}>
     <div class="drop" id="drop" tabindex="0" role="button" aria-label="Fotoğraf seç">
-      <svg viewBox="0 0 120 70" width="160" style="margin:0 auto 10px" aria-hidden="true"><rect x="10" y="10" width="100" height="50" rx="8" fill="#fff" stroke="#d3cdc1"/><rect x="30" y="28" width="44" height="16" rx="4" fill="#e8590c"/><path d="M20 54h80" stroke="#f0a43a" stroke-width="3"/>${[0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => `<path d="M${22 + i * 10} 54v-5" stroke="#f0a43a" stroke-width="2"/>`).join("")}</svg>
-      <strong>Fotoğrafları buraya bırak ya da seç</strong><div class="hint">En az 3 fotoğraf: önden, yandan, üstten. Yanına cetvel ya da kumpas koy. JPEG, PNG, WebP, en fazla 8 fotoğraf.</div>
+      <svg viewBox="0 0 120 70" width="160" style="margin:0 auto 10px" aria-hidden="true"><rect x="10" y="10" width="100" height="50" rx="8" fill="#fff" stroke="#d3cdc1"/><rect x="30" y="28" width="44" height="16" rx="4" fill="#9aa0a6"/><path d="M20 54h80" stroke="#141414" stroke-width="3"/>${[0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => `<path d="M${22 + i * 10} 54v-5" stroke="#141414" stroke-width="2"/>`).join("")}</svg>
+      <strong>Fotoğrafları buraya bırakın ya da seçin</strong><div class="hint">En az 3 fotoğraf: önden, yandan, üstten. Yanına cetvel ya da kumpas koyun. JPEG, PNG, WebP, en fazla 8 fotoğraf.</div>
       <input type="file" id="pf-file" accept="image/*" multiple hidden>
     </div>
     <div class="thumbs" id="thumbs"></div>
    </div>
    <div data-s="2" ${pstep !== 2 ? "hidden" : ""}>
-    <p class="hint">Ölçüleri milimetre olarak yaz. Ölçemiyorsan sorun değil, aşağıdaki kutuyu işaretle.</p>
+    <p class="hint">Ölçüleri milimetre olarak yazın. Ölçemiyorsanız sorun değil, aşağıdaki kutuyu işaretleyin.</p>
     <div class="row2"><div class="field"><label for="pf-u">Uzunluk (mm)</label><input id="pf-u" data-k inputmode="decimal"></div><div class="field"><label for="pf-g">Genişlik (mm)</label><input id="pf-g" data-k inputmode="decimal"></div></div>
     <div class="row2"><div class="field"><label for="pf-y">Yükseklik (mm)</label><input id="pf-y" data-k inputmode="decimal"></div><div class="field"><label for="pf-d">Delik çapı / diğer (mm)</label><input id="pf-d" data-k inputmode="decimal"></div></div>
     <label class="check"><input type="checkbox" id="pf-olcemem" data-k> Ölçemiyorum, parçayı kargoyla ya da elden gönderebilirim.</label>
@@ -328,11 +319,18 @@ V["parcani-yaptir"] = () => `<div class="wrap" style="max-width:820px;padding-bo
     <div class="row2"><div class="field"><label for="pf-ad">Ad soyad</label><input id="pf-ad" data-k autocomplete="name"></div><div class="field"><label for="pf-tel">Telefon</label><input id="pf-tel" data-k inputmode="tel" autocomplete="tel"></div></div>
     <div class="field"><label for="pf-mail">E-posta</label><input id="pf-mail" data-k type="email" autocomplete="email"></div>
     <div class="field"><label for="pf-ter">Teklifi nereden iletelim?</label><select id="pf-ter" data-k><option>E-posta</option><option>WhatsApp</option><option>Telefon</option></select></div>
-    <p class="hint">Bilgilerin <a href="#yasal-kvkk">aydınlatma metni</a> kapsamında yalnızca bu teklif ve sipariş için kullanılır.</p>
+    <p class="hint">Bilgileriniz <a href="#yasal-kvkk">aydınlatma metni</a> kapsamında yalnızca bu teklif ve sipariş için kullanılır.</p>
    </div>
    <div id="pf-err" class="err" role="alert"></div>
    <div style="display:flex;gap:10px;margin-top:16px">${pstep ? `<button type="button" class="sec" id="pf-back">Geri</button>` : ""}<button type="submit" style="margin-left:auto">${pstep === 4 ? "Teklif iste" : "Devam"}</button></div>
-  </form></div>`;
+  </form></div>
+  <aside class="side">
+    <div class="box p"><b>İyi bir fotoğraf nasıl çekilir?</b>
+      <svg viewBox="0 0 260 120" role="img" aria-label="Parçanın yanına cetvel konmuş örnek çekim" style="width:100%;background:#fff;margin:8px 0 10px"><rect x="40" y="34" width="110" height="40" rx="8" fill="#9aa0a6"/><rect x="20" y="88" width="220" height="16" fill="#fff" stroke="#141414"/><path d="M30 88v8M50 88v6M70 88v8M90 88v6M110 88v8M130 88v6M150 88v8M170 88v6M190 88v8M210 88v6M230 88v8" stroke="#141414"/><path d="M40 22h110M40 16v12M150 16v12" stroke="#c93a1c"/></svg>
+      <p>Gün ışığında, düz bir zeminde çekin. Cetvel parçayla aynı hizada olsun; önden, yandan ve üstten birer fotoğraf yeterli.</p></div>
+    <div class="box"><b>Sonrasında ne olur?</b><p>Çizimi hazırlarız; fiyatı ve teslim gününü seçtiğiniz yoldan iletiriz. İlk baskıda ölçüyü bir prova parçayla doğrularız.</p></div>
+    <div class="box"><b>Basmadığımız işler</b><p>Silah ve silah parçası; fren, direksiyon, emniyet kemeri ve hava yastığı çevresi; plaka, kimlik ve resmi belge; marka logosu ve çizgi film karakteri.</p></div>
+  </aside></div></div>`;
 function showThumbs() {
   const t = $("#thumbs"); if (!t) return;
   t.innerHTML = "";
@@ -362,11 +360,11 @@ function bindParca() {
   f.onsubmit = (e) => {
     e.preventDefault(); err.textContent = "";
     if (pstep === 0) {
-      if (!$("#pf-ne").value.trim()) { err.textContent = "Parçanın ne işe yaradığını kısaca yaz."; return; }
+      if (!$("#pf-ne").value.trim()) { err.textContent = "Parçanın ne işe yaradığını kısaca yazın."; return; }
       if (yer.value === "Araç içi" && !$("#pf-guv").checked) { err.textContent = "Araç içi parçalarda güvenlik kutusunu işaretlemen gerekiyor."; return; }
     }
     if (pstep === 1 && files.length < 3) { err.textContent = `En az 3 fotoğraf ekle (şu an ${files.length}).`; return; }
-    if (pstep === 2 && !$("#pf-olcemem").checked && !["pf-u", "pf-g", "pf-y"].some((k) => $("#" + k).value.trim())) { err.textContent = "En az bir ölçü yaz ya da ölçemediğini işaretle."; return; }
+    if (pstep === 2 && !$("#pf-olcemem").checked && !["pf-u", "pf-g", "pf-y"].some((k) => $("#" + k).value.trim())) { err.textContent = "En az bir ölçü yazın ya da ölçemediğinizi işaretleyin."; return; }
     if (pstep < 4) { pstep++; render(); return; }
     if (!$("#pf-ad").value.trim() || !/^\S+@\S+\.\S+$/.test($("#pf-mail").value)) { err.textContent = "Ad soyad ve geçerli bir e-posta gerekli."; return; }
     const v = (k) => $("#" + k).value.trim();
@@ -383,7 +381,7 @@ function bindParca() {
 const BOYS = [["Küçük", "yaklaşık 6 cm", 55000], ["Orta", "yaklaşık 10 cm", 85000], ["Büyük", "yaklaşık 15 cm", 140000]];
 V["fotograftan-figur"] = () => `<div class="wrap" style="max-width:820px;padding-bottom:48px">
   <div class="crumbs"><a href="#anasayfa">Ana sayfa</a> / Fotoğraftan figür</div>
-  <h1>Fotoğraftan figür</h1><p class="hint">Evcil hayvanının, evinin ya da sevdiğin bir nesnenin fotoğrafından figür basıyoruz. Baskıdan önce önizlemeyi onayına sunuyoruz; beğenmezsen ödeme yapmazsın.</p>
+  <h1>Fotoğraftan figür</h1><p class="hint">Evcil hayvanınızın, evinizin ya da sevdiğiniz bir nesnenin fotoğrafından figür basıyoruz. Baskıdan önce önizlemeyi onayınıza sunuyoruz; beğenmezseniz ödeme yapmazsınız.</p>
   <form id="ff" novalidate>
    <fieldset style="border:0;padding:0;margin:18px 0"><legend style="font-weight:600;margin-bottom:8px">Boy</legend>
    <div class="grid g3">${BOYS.map(([n, d, p], i) => `<label class="card check" style="align-items:center"><input type="radio" name="boy" value="${i}" id="ff-boy-${i}" ${i === 1 ? "checked" : ""}> <span><strong>${n}</strong><br><span class="hint">${d} · ${tl(p)}</span></span></label>`).join("")}</div></fieldset>
@@ -402,7 +400,7 @@ function bindFigur() {
   f.onsubmit = (e) => {
     e.preventDefault(); const err = $("#ff-err"); err.textContent = "";
     const fl = $("#ff-file").files;
-    if (!fl.length) { err.textContent = "En az bir fotoğraf ekle."; return; }
+    if (!fl.length) { err.textContent = "En az bir fotoğraf ekleyin."; return; }
     if (k.value === "Kişi" && !$("#ff-izin").checked) { err.textContent = "Kişi figürü için izin kutusunu işaretlemen gerekiyor."; return; }
     if (!$("#ff-ad").value.trim() || !/^\S+@\S+\.\S+$/.test($("#ff-mail").value)) { err.textContent = "Ad soyad ve geçerli bir e-posta gerekli."; return; }
     const b = BOYS[+$("input[name=boy]:checked").value];
@@ -420,10 +418,10 @@ const PRM = { tlPerG: 1.35, machine: 21, pack: 20,
 let model = null; // {name, vol, area, bbox:[x,y,z], watertight, tris, geo}
 V["model-yukle"] = () => `<div class="wrap" style="padding-bottom:48px">
   <div class="crumbs"><a href="#anasayfa">Ana sayfa</a> / Model yükle, fiyat al</div>
-  <h1>Model yükle, fiyat al</h1><p class="hint">STL dosyanı yükle; hacmini, ölçüsünü ve tahmini fiyatını hemen gör. Dosya bilgisayarında okunur, biz kesin fiyatı 24 saat içinde iletiriz.</p>
+  <h1>Model yükle, fiyat al</h1><p class="hint">STL dosyanızı yükleyin; hacmini, ölçüsünü ve tahmini fiyatını hemen görün. Dosya kendi cihazınızda okunur, biz kesin fiyatı 24 saat içinde iletiriz.</p>
   <div class="two" style="margin-top:18px"><div>
     <div id="viewer" aria-label="3B önizleme"></div>
-    <div class="drop" id="mdrop" tabindex="0" role="button" style="margin-top:14px"><strong>STL dosyanı bırak ya da seç</strong><div class="hint">En fazla 50 MB. 3MF desteği gerçek sitede eklenecek.</div><input type="file" id="m-file" accept=".stl" hidden></div>
+    <div class="drop" id="mdrop" tabindex="0" role="button" style="margin-top:14px"><strong>STL dosyanızı bırakın ya da seçin</strong><div class="hint">En fazla 50 MB. 3MF desteği gerçek sitede eklenecek.</div><input type="file" id="m-file" accept=".stl" hidden></div>
     <p style="margin-top:10px"><button type="button" class="sec" id="m-demo">Dosyam yok, örnek parçayla dene</button></p>
     <div id="m-msg" class="hint" role="status"></div>
   </div>
@@ -492,7 +490,7 @@ function estimate() {
   restoreDrafts(out);
   $("#m-send").onclick = () => {
     const mail = $("#m-mail").value.trim();
-    if (!/^\S+@\S+\.\S+$/.test(mail)) { $("#m-err").textContent = "Geçerli bir e-posta yaz."; return; }
+    if (!/^\S+@\S+\.\S+$/.test(mail)) { $("#m-err").textContent = "Geçerli bir e-posta adresi yazın."; return; }
     const L = model.last; const no = nextNo("q");
     S.quotes.unshift({ no, kind: "Model yükleme", date: today(), desc: `${model.name}: ${L.bb.map((x) => f(x)).join(" × ")} mm, ${f(L.vol)} cm³, ~${f(L.grams, 0)} g, ~${f(L.hLo)}–${f(L.hHi)} saat`, usage: "Model dosyası", qty: L.qty,
       dims: L.bb.map((x) => f(x)).join(" × ") + " mm", mat: L.mat, name: "", mail, contact: "E-posta", photos: [model.name], est: [L.lo, L.hi], status: "NEW" });
@@ -642,10 +640,10 @@ function bindYonetim() {
 
 /* ---------- yasal ---------- */
 const LEGAL = {
-  iade: ["İade ve cayma koşulları", `<p><strong>Hazır ürünler:</strong> Ürünü teslim aldığın günden itibaren 14 gün içinde gerekçe göstermeden iade edebilirsin. Hesabım sayfasından ya da e-postayla bildir, 10 gün içinde ürünü geri gönder. Ödemen, bildirimin bize ulaştıktan sonra en geç 14 gün içinde kartına iade edilir.</p>
+  iade: ["İade ve cayma koşulları", `<p><strong>Hazır ürünler:</strong> Ürünü teslim aldığınız günden itibaren 14 gün içinde gerekçe göstermeden iade edebilirsiniz. Hesabım sayfasından ya da e-postayla bildirin, 10 gün içinde ürünü geri gönderin. Ödemeniz, bildiriminiz bize ulaştıktan sonra en geç 14 gün içinde kartınıza iade edilir.</p>
     <p><strong>Kişiye özel ürünler:</strong> Ölçüne göre çizip bastığımız parçalar, fotoğraftan figürler ve gönderdiğin dosyadan basılan ürünler sana özel üretildiği için cayma hakkı kapsamında iade alınmaz.</p>
     <p><strong>Hatalı ürün:</strong> Hangi ürün olursa olsun, kırık, hatalı ya da teklifteki ölçü payının dışındaysa ücretsiz yeniden basım, değişim ya da para iadesi hakkın var.</p>`],
-  kvkk: ["KVKK aydınlatma metni", `<p>Ad, iletişim ve adres bilgilerini siparişini almak, üretmek ve teslim etmek için; fatura bilgilerini yasal yükümlülüklerimiz için işliyoruz. Gönderdiğin fotoğraf ve dosyalar yalnızca teklif ve sipariş için kullanılır; teklif kapandıktan 180 gün sonra silinir. Kart bilgilerin bize gelmez, ödeme kuruluşu tarafından işlenir. Verilerin yurt dışına aktarılmaz.</p><p>Verilerine erişme, düzeltilmesini ve silinmesini isteme hakların var; Hesabım sayfasından ya da e-postayla başvurabilirsin.</p>`],
+  kvkk: ["KVKK aydınlatma metni", `<p>Ad, iletişim ve adres bilgilerini siparişini almak, üretmek ve teslim etmek için; fatura bilgilerini yasal yükümlülüklerimiz için işliyoruz. Gönderdiğiniz fotoğraf ve dosyalar yalnızca teklif ve sipariş için kullanılır; teklif kapandıktan 180 gün sonra silinir. Kart bilgileriniz bize gelmez, ödeme kuruluşu tarafından işlenir. Verileriniz yurt dışına aktarılmaz.</p><p>Verilerine erişme, düzeltilmesini ve silinmesini isteme hakların var; Hesabım sayfasından ya da e-postayla başvurabilirsin.</p>`],
   cerez: ["Çerez politikası", `<p>Sitede yalnızca sitenin çalışması için zorunlu çerezler kullanılır: giriş oturumu, sepet ve güvenlik. Reklam ve izleme çerezi kullanılmaz.</p>`]
 };
 V.yasal = (k) => {
@@ -662,6 +660,7 @@ function route() {
   let html, bind = () => {}, nav = h;
   if (h === "anasayfa" || h === "sss") { html = V.anasayfa(); }
   else if (h === "urunler") { html = V.urunler(); }
+  else if (pre("ara-") !== null) { html = V.urunler(null, pre("ara-")); nav = "urunler"; }
   else if (pre("kategori-") !== null) { html = V.urunler(pre("kategori-")); nav = "urunler"; }
   else if (pre("urun-") !== null) { const s = pre("urun-"); html = V.urun(s); bind = () => bindUrun(s); nav = "urunler"; }
   else if (h === "sepet") { html = V.sepet(); bind = bindSepet; }
@@ -726,6 +725,7 @@ document.addEventListener("input", (e) => {
 });
 document.addEventListener("change", (e) => { const el = e.target; if (el.matches && el.matches("[data-k]") && el.id) { S.drafts[el.id] = el.type === "checkbox" ? el.checked : el.value; save(); } });
 addEventListener("hashchange", () => { if (!location.hash.startsWith("#parcani")) pstep = Math.min(pstep, 4); render(); });
+document.querySelectorAll("form.search").forEach((f) => f.onsubmit = (e) => { e.preventDefault(); const v = f.q.value.trim(); location.hash = v ? "#ara-" + encodeURIComponent(v) : "#urunler"; f.q.blur(); });
 $("#menuT").onclick = () => { const n = $("#mainNav"); n.classList.toggle("open"); $("#menuT").setAttribute("aria-expanded", n.classList.contains("open")); };
 $("#brand").textContent = SITE.brand;
 $("#wa").textContent = SITE.whatsapp;
