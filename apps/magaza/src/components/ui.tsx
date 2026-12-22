@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { formatTL } from "@baski/core/money";
 import { artSvg, tint } from "./art";
+import { ProductPhoto } from "./ProductPhoto";
 
 export function Art({ kind, color, label }: { kind: string; color: string; label?: string }) {
   return <span role={label ? "img" : undefined} aria-label={label} style={{ display: "contents" }} dangerouslySetInnerHTML={{ __html: artSvg(kind, color) }} />;
@@ -15,7 +16,7 @@ export interface CardProduct { slug: string; name: string; priceKurus: number; m
 export function ProductCard({ p }: { p: CardProduct }) {
   return (
     <Link className="prod" href={`/urun/${p.slug}`}>
-      <div className="pic" style={{ background: tint(p.color) }}><Art kind={p.art} color={p.color} /><span className="tagm">{materialName(p.material)}</span></div>
+      <div className="pic" style={{ background: tint(p.color) }}><Art kind={p.art} color={p.color} /><ProductPhoto slug={p.slug} alt={p.name} /><span className="tagm">{materialName(p.material)}</span></div>
       <div className="info">
         <div className="nm">{p.name}</div>
         <div className="mt">{p.leadTimeDays} iş gününde kargoda</div>

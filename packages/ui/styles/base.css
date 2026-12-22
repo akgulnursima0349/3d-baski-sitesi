@@ -185,3 +185,11 @@ details p{color:var(--muted)}
 .ph.has img{opacity:1}
 .ph.has>:not(img){visibility:hidden}
 .ph.opt:not(.has){display:none}
+/* ürün fotoğrafları */
+.prod .pic,.pp .pic,.thumb{position:relative}
+.pimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s,transform .35s ease;z-index:1}
+.has>.pimg{opacity:1}
+.has>:not(.pimg):not(.tagm){visibility:hidden}
+.pp .pic.has,.thumb.has{overflow:hidden}
+.prod:hover .pic .pimg{transform:scale(1.04)}
+.pic .tagm{z-index:2}

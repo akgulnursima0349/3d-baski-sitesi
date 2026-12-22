@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { db } from "@/lib/db";
 import { isFlagOn } from "@/lib/env";
+import { ProductPhoto } from "@/components/ProductPhoto";
 import { Art, Crumbs, Price, materialName } from "@/components/ui";
 import { tint } from "@/components/art";
 import { AddToCart } from "@/components/AddToCart";
@@ -32,7 +33,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
     <div className="wrap">
       <Crumbs items={[["Ana sayfa", "/"], [p.category.name, `/kategori/${p.category.slug}`], [p.name, null]]} />
       <div className="pp">
-        <div className="pic" style={{ background: tint(p.color) }}><Art kind={p.art} color={p.color} label={p.name} /></div>
+        <div className="pic" style={{ background: tint(p.color) }}><Art kind={p.art} color={p.color} label={p.name} /><ProductPhoto slug={p.slug} alt={p.name} /></div>
         <div>
           <h1 style={{ fontSize: "clamp(26px,3.4vw,38px)" }}>{p.name}</h1>
           <div className="price"><Price kurus={p.priceKurus} /></div>

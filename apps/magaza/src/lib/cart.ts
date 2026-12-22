@@ -25,6 +25,7 @@ export interface CartLine {
   art: string;
   color: string;
   productId: string | null;
+  productSlug: string | null;
   quoteId: string | null;
   quoteNumber: string | null;
 }
@@ -39,10 +40,10 @@ export async function getCart() {
     if (i.product) {
       if (!i.product.isActive || !isFlagOn(i.product.category.featureFlag)) continue;
       lines.push({ id: i.id, name: i.product.name, note: i.note, quantity: i.quantity, unitPriceKurus: i.product.priceKurus, isCustomMade: i.product.isCustomMade,
-        art: i.product.art, color: i.product.color, productId: i.product.id, quoteId: null, quoteNumber: null });
+        art: i.product.art, color: i.product.color, productId: i.product.id, productSlug: i.product.slug, quoteId: null, quoteNumber: null });
     } else if (i.quote && i.quote.status === "ACCEPTED" && i.quote.offeredPriceKurus) {
       lines.push({ id: i.id, name: quoteTitle(i.quote.kind, i.quote.number), note: null, quantity: 1, unitPriceKurus: i.quote.offeredPriceKurus, isCustomMade: true,
-        art: i.quote.kind === "FIGURE_FROM_PHOTO" ? "pot" : "latch", color: "#f0a43a", productId: null, quoteId: i.quote.id, quoteNumber: i.quote.number });
+        art: i.quote.kind === "FIGURE_FROM_PHOTO" ? "pot" : "latch", color: "#f0a43a", productId: null, productSlug: null, quoteId: i.quote.id, quoteNumber: i.quote.number });
     }
   }
   return { id, lines, totals: totals(lines) };

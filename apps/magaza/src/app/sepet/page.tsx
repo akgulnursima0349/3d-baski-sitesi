@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getCart } from "@/lib/cart";
 import { changeQuantity, removeItem } from "@/actions/cart";
 import { Art, Crumbs, Price } from "@/components/ui";
+import { ProductPhoto } from "@/components/ProductPhoto";
 import { tint } from "@/components/art";
 
 export const dynamic = "force-dynamic";
@@ -23,7 +24,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ o
         <div>
           {lines.map((l) => (
             <div className="line" key={l.id}>
-              <div className="thumb" style={{ background: tint(l.color) }}><Art kind={l.art} color={l.color} /></div>
+              <div className="thumb" style={{ background: tint(l.color) }}><Art kind={l.art} color={l.color} />{l.productSlug && <ProductPhoto slug={l.productSlug} alt={l.name} />}</div>
               <div>
                 <div style={{ fontWeight: 600 }}>{l.name}</div>
                 {l.note && <div className="hint">Not: {l.note}</div>}
