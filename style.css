@@ -241,3 +241,11 @@ details p{color:var(--muted)}
 .widepic{aspect-ratio:16/7;border-radius:24px;overflow:hidden;margin-bottom:32px;box-shadow:var(--shadow)}
 .widepic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 @media(max-width:640px){.widepic{aspect-ratio:4/3}}
+/* ürün fotoğrafları */
+.prod .pic,.pp .pic,.thumb{position:relative}
+.pimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s,transform .35s ease;z-index:1}
+.has>.pimg{opacity:1}
+.has>:not(.pimg):not(.tagm){visibility:hidden}
+.pp .pic.has,.thumb.has{overflow:hidden}
+.prod:hover .pic .pimg{transform:scale(1.04)}
+.pic .tagm{z-index:2}

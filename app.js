@@ -38,8 +38,10 @@ function updateBadge() {
 const P = (slug) => PRODUCTS.find((p) => p.slug === slug);
 const C = (slug) => CATS.find((c) => c.slug === slug);
 const visibleCats = () => CATS;
+// Ürün fotoğrafı varsa çizimin üstüne gelir; yoksa çizim kalır.
+const PIMG = (slug, alt) => slug ? `<img class="pimg" src="img/urun-${slug}.jpg" alt="${esc(alt || "")}" loading="lazy" onerror="this.remove()" onload="this.parentNode.classList.add('has')">` : "";
 function prodCard(p) {
-  return `<a class="prod" href="#urun-${p.slug}"><div class="pic" style="background:${TINT(p.color)}">${ART(p.art, p.color)}<span class="tagm">${esc(p.mat)}</span></div>
+  return `<a class="prod" href="#urun-${p.slug}"><div class="pic" style="background:${TINT(p.color)}">${ART(p.art, p.color)}${PIMG(p.slug, p.name)}<span class="tagm">${esc(p.mat)}</span></div>
   <div class="info"><div class="nm">${esc(p.name)}</div><div class="mt">${p.days} iş gününde kargoda</div><div class="pr">${tl(p.price)}</div></div></a>`;
 }
 const cartTotals = () => {
@@ -180,7 +182,7 @@ V.urun = (slug) => {
   return `<div class="wrap">
   <div class="crumbs"><a href="#anasayfa">Ana sayfa</a> / <a href="#kategori-${cat.slug}">${esc(cat.name)}</a> / ${esc(p.name)}</div>
   <div class="pp">
-    <div class="pic" style="background:${TINT(p.color)}">${ART(p.art, p.color)}</div>
+    <div class="pic" style="background:${TINT(p.color)}">${ART(p.art, p.color)}${PIMG(p.slug, p.name)}</div>
     <div>
       <h1 style="font-size:clamp(26px,3.4vw,38px)">${esc(p.name)}</h1>
       <div class="price">${tl(p.price)}</div><div class="hint">KDV dahil · ${p.days} iş gününde kargoda</div>
@@ -214,7 +216,7 @@ V.sepet = () => {
   if (!S.cart.length) return `<div class="wrap" style="padding:48px 20px"><h1>Sepetin boş</h1><p>Hazır ürünlere göz atabilir ya da parçanı yaptırabilirsin.</p><a class="btn" href="#urunler">Ürünlere git</a></div>`;
   const under = t.sub < SITE.minOrder;
   return `<div class="wrap"><div class="crumbs"><a href="#anasayfa">Ana sayfa</a> / Sepet</div><h1>Sepet</h1>
-  <div class="two"><div>${S.cart.map((i, n) => `<div class="line"><div class="thumb" style="background:${TINT(i.color)}">${ART(i.art, i.color)}</div>
+  <div class="two"><div>${S.cart.map((i, n) => `<div class="line"><div class="thumb" style="background:${TINT(i.color)}">${ART(i.art, i.color)}${PIMG(i.slug, i.name)}</div>
     <div><div style="font-weight:600">${esc(i.name)}</div>${i.note ? `<div class="hint">Not: ${esc(i.note)}</div>` : ""}${i.custom ? `<div class="hint">Kişiye özel üretim</div>` : ""}
     <div class="qty" style="margin-top:8px">${i.quote ? `<span style="padding:6px 12px">1 adet teklif</span>` : `<button data-d="${n}" data-v="-1" aria-label="Azalt">−</button><span>${i.qty}</span><button data-d="${n}" data-v="1" aria-label="Artır">+</button>`}</div></div>
     <div style="text-align:right"><div style="font-weight:700">${tl(i.price * i.qty)}</div><button class="sec" data-rm="${n}" style="margin-top:8px;min-height:36px;padding:6px 12px">Kaldır</button></div></div>`).join("")}</div>
